@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Бронювання — ТурЛенд{% endblock %}
+
+{% block content %}
+
+    <h2>Бронювання туру</h2>
+
+    {% if success %}
+
+        <h3>Заявку прийнято!</h3>
+        <p>Дякуємо, {{ name }}!</p>
+        <p>Email: {{ email }}</p>
+        <p>Тур: {{ tour }}</p>
+        <p>Кількість людей: {{ people }}</p>
+
+    {% else %}
+
+        <form method="POST">
+            <label>Ваше ім'я:</label><br>
+            <input type="text" name="name" required>
+            <br><br>
+            <label>Email:</label><br>
+            <input type="email" name="email" required>
+            <br><br>
+            <label>Назва туру:</label><br>
+            <select name="tour" required>
+                {% for tour in tours %}
+                    <option value="{{ tour.name }}">
+                        {{ tour.name }}
+                    </option>
+                {% endfor %}
+            </select>
+            <br><br>
+            <label>Кількість людей:</label><br>
+            <input type="number" name="people" min="1" required>
+            <br><br>
+            <button type="submit">Надіслати заявку</button>
+        </form>
+
+    {% endif %}
+
+{% endblock %}

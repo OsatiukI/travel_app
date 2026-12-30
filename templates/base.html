@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}ТурЛенд{% endblock %}</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header>
+        <h1>ТурЛенд</h1>
+
+        <nav>
+            <a href="/">Головна</a>
+            <a href="/tours">Тури</a>
+            <a href="/booking">Бронювання</a>
+            <a href="/about">Про нас</a>
+        </nav>
+    </header>
+
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer>
+        <p>© 2027 ТурЛенд. Усі права захищені.</p>
+    </footer>
+
+</body>
+</html>
+

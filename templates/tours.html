@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}Наші тури — ТурЛенд{% endblock %}
+
+{% block content %}
+
+    <h2>Наші екскурсії та майстер-класи</h2>
+
+    {% for tour in tours %}
+
+        <div class="tour-card">
+            <h3>{{ tour.name }}</h3>
+
+            <p><strong>Місто:</strong> {{ tour.city }}</p>
+            <p><strong>Опис:</strong> {{ tour.description }}</p>
+            <p><strong>Ціна:</strong> {{ tour.price }} грн</p>
+            <p><strong>Дата:</strong> {{ tour.date }}</p>
+        </div>
+
+    {% endfor %}
+
+    <a href="/booking" class="btn">Забронювати тур</a>
+
+{% endblock %}
+
